@@ -1,57 +1,226 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>ちいかわ リンク集リーダー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;background:#fff8ec;color:#333}
-header{position:sticky;top:0;background:#fff8ecf2;backdrop-filter:blur(8px);padding:14px 16px;border-bottom:2px solid #f3d9a4;z-index:5}
-h1{margin:0;font-size:22px}.sub{font-size:13px;color:#777;margin-top:4px}
-.progress{height:10px;background:#eee;border-radius:99px;overflow:hidden;margin:10px 0 6px}.bar{height:100%;background:#f4a9b8;width:0}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
-button,select,input{font:inherit;padding:9px 12px;border:1px solid #e5cfa8;border-radius:99px;background:#fff}
-button.primary{background:#f4a9b8;border-color:#f4a9b8;font-weight:700}
-input{flex:1;min-width:160px}
-main{max-width:760px;margin:auto;padding:16px}
-.card{background:#fff;border:1px solid #f0dfc2;border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 2px 10px #0001}
-.meta{color:#888;font-size:13px}.title{font-size:20px;font-weight:800;margin:4px 0}
-.tag{display:inline-block;background:#fff0f3;border-radius:99px;padding:2px 9px;font-size:12px;margin:2px}
-iframe{width:100%;height:620px;border:0;border-radius:14px;background:#f7f7f7}
-.ep{display:flex;justify-content:space-between;gap:10px;padding:11px 4px;border-bottom:1px solid #f3ead8;cursor:pointer}
-.ep.read{opacity:.55}.badge{white-space:nowrap}.fav{color:#e75480}
-a{color:#d65f7d;font-weight:700}
+:root{--bg:#fff7fa;--card:#ffffff;--text:#3d2c35;--muted:#9a7f8c;--accent:#d94f7e;--accent-soft:#fde7ef;--sky:#5aa9cf;--sky-soft:#e3f2fa;--mint:#3fae8a;--mint-soft:#e2f4ec;--border:#f3dbe4;--radius:16px;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#1d161a;--card:#2a2026;--text:#f6e9ef;--muted:#b99aa8;--accent:#f28bb4;--accent-soft:#442a38;--sky:#7cc3e6;--sky-soft:#233843;--mint:#5cc7a2;--mint-soft:#213a32;--border:#46323e}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"M PLUS Rounded 1c",-apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif}
+.wrap{max-width:48rem;margin:0 auto;padding:20px 16px 48px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:22px;box-shadow:0 4px 24px rgba(217,79,126,.07)}
+h1{font-size:26px;font-weight:800;margin:0 0 4px;letter-spacing:.02em}
+.sub{color:var(--muted);font-size:14px;margin:0 0 18px}
+.top{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.ring{position:relative;width:84px;height:84px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring .pct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;color:var(--accent)}
+.progtext{font-size:18px;font-weight:700}
+.progsub{color:var(--muted);font-size:14px;margin-top:4px}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px;transition:.15s}
+.pill:active{transform:scale(.97)}
+.sky{background:var(--sky-soft);color:var(--sky)}
+.outline{border:2px solid var(--border);background:var(--card);color:var(--text)}
+.resume{display:block;width:100%;background:var(--accent);color:#fff;border-radius:var(--radius);padding:18px;font-size:19px;font-weight:800;text-align:center;margin-top:18px;box-shadow:0 6px 18px rgba(217,79,126,.28)}
+.resume small{display:block;font-size:14px;font-weight:500;opacity:.92;margin-top:3px}
+.resume:active{transform:scale(.99)}
+.lastbtn{display:block;margin:12px auto 0}
+.search{width:100%;margin-top:20px;padding:13px 20px;border-radius:999px;border:2px solid var(--border);background:var(--bg);color:var(--text);font:inherit;font-size:16px;outline:none}
+.search:focus{border-color:var(--accent)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.chip{border-radius:999px;padding:7px 16px;font-weight:700;font-size:14px;background:var(--bg);border:2px solid var(--border);color:var(--muted)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.sort{margin-left:auto;color:var(--sky);font-weight:700;font-size:14px}
+.selects{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+select{width:100%;padding:11px 14px;border-radius:12px;border:2px solid var(--border);background:var(--bg);color:var(--text);font:inherit;font-size:15px}
+.count{color:var(--muted);font-size:14px;margin:18px 2px 6px;font-weight:700}
+.ep{display:flex;align-items:center;gap:12px;padding:13px 8px;border-bottom:1px solid var(--border);cursor:pointer;border-radius:10px}
+.ep:hover{background:var(--accent-soft)}
+.ep .num{font-weight:800;color:var(--accent);min-width:52px;font-size:15px}
+.ep .body{flex:1;min-width:0}
+.ep .ttl{font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ep.read .ttl{color:var(--muted)}
+.ep .meta{color:var(--muted);font-size:13px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iconbtn{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:19px;flex:none;color:var(--muted)}
+.iconbtn.faved{color:#f2b705}
+.check{border:2px solid var(--border);font-size:16px;color:transparent}
+.check.done{background:var(--mint);border-color:var(--mint);color:#fff}
+.more{display:block;width:100%;margin-top:18px;padding:14px;border-radius:var(--radius);background:var(--accent-soft);color:var(--accent);font-weight:800;font-size:16px}
+footer{color:var(--muted);font-size:13px;line-height:1.8;margin-top:26px;text-align:center}
+.footbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.danger{color:var(--accent)}
+/* reader */
+.readerhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rmeta{color:var(--muted);font-weight:700;font-size:14px}
+.badge{background:var(--mint-soft);color:var(--mint);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:800}
+.badge.unread{background:var(--accent-soft);color:var(--accent)}
+.rtitle{font-size:26px;font-weight:800;margin:14px 0 10px}
+.tagchip{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:5px 14px;font-size:13px;font-weight:700;margin:0 6px 8px 0}
+.tagchip.arc{background:var(--sky-soft);color:var(--sky)}
+iframe{width:100%;height:min(62vh,720px);border:1px solid var(--border);border-radius:var(--radius);background:#fff;margin-top:8px}
+.note{color:var(--muted);font-size:13px;line-height:1.7}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.bottomnav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--border);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;gap:10px;justify-content:center;z-index:10}
+.bottomnav button{border-radius:999px;padding:12px 20px;font-weight:800;border:2px solid var(--border);background:var(--card);color:var(--text)}
+.bottomnav .next{background:var(--accent);border-color:var(--accent);color:#fff;flex:1;max-width:320px}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:#222;color:#fff;border-radius:999px;padding:12px 22px;font-weight:700;font-size:15px;opacity:0;pointer-events:none;transition:.25s;z-index:20;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.hidden{display:none!important}
+@media(max-width:560px){.card{padding:16px}h1{font-size:22px}.resume{font-size:17px}.ep .num{min-width:44px}}
 </style></head><body>
-<header><h1>ちいかわ リンク集リーダー</h1><div class="sub">公式X @ngnchiikawa へのリンク集・全1,625話・画像は公式X埋め込みで表示</div>
-<div class="progress"><div class="bar" id="bar"></div></div><div id="prog" class="sub"></div>
-<div class="row"><button class="primary" id="resume">続きから読む</button><input id="q" placeholder="タイトル・編・キャラで検索">
-<select id="filter"><option value="all">すべて</option><option value="unread">未読</option><option value="read">既読</option><option value="fav">お気に入り</option></select>
-<select id="year"><option value="">すべての年</option></select></div></header>
-<main><section class="card" id="reader"></section><section class="card"><h2>エピソード一覧</h2><div id="list"></div></section></main>
+<div class="wrap">
+<!-- HOME -->
+<section id="home" class="card">
+<h1>ちいかわ リンク集リーダー</h1>
+<p class="sub">公式Xの漫画を、1話から順番に読めるポポよ</p>
+<div class="top">
+<div class="ring"><svg width="84" height="84"><circle cx="42" cy="42" r="36" fill="none" stroke="var(--border)" stroke-width="9"/><circle id="ringbar" cx="42" cy="42" r="36" fill="none" stroke="var(--accent)" stroke-width="9" stroke-linecap="round" stroke-dasharray="226.2" stroke-dashoffset="226.2"/></svg><div class="pct" id="pct">0%</div></div>
+<div>
+<div class="progtext" id="progtext"></div>
+<div class="progsub" id="progsub"></div>
+<div style="margin-top:10px"><button class="pill sky" id="sync">新しい話を取り込む</button></div>
+</div></div>
+<button class="resume" id="resume"></button>
+<button class="pill outline lastbtn" id="lastbtn"></button>
+<input class="search" id="q" type="search" placeholder="タイトル・編・キャラで探す">
+<div class="chips" id="chips">
+<button class="chip on" data-f="all">すべて</button><button class="chip" data-f="unread">未読</button><button class="chip" data-f="read">読了</button><button class="chip" data-f="fav">お気に入り</button>
+<button class="sort" id="sort">連載順 ⇄</button>
+</div>
+<div class="selects"><select id="arc"></select><select id="year"></select></div>
+<div class="count" id="count"></div>
+<div id="list"></div>
+<button class="more hidden" id="more"></button>
+<footer>
+話の番号・タイトル・編は、非公式ファンサイト「ちいかわ日和」の整理によるものポポね。漫画は公式X（@ngnchiikawa）の投稿で読めるポポよ。
+<div class="footbtns"><button class="pill outline" id="resync">全話の一覧を取り直す</button><button class="pill outline danger" id="reset">読んだ記録をリセット</button></div>
+</footer>
+</section>
+<!-- READER -->
+<section id="reader" class="card hidden"></section>
+</div>
+<nav class="bottomnav hidden" id="bottomnav">
+<button id="prev">← 前の話</button><button class="next" id="nextread">読んだ！次へ</button><button id="next">次の話 →</button>
+</nav>
+<div id="toast"></div>
 <script>
-let E=[],state=JSON.parse(localStorage.getItem('chiikawa-reader')||'{"read":{},"fav":{},"last":1}');
-const save=()=>localStorage.setItem('chiikawa-reader',JSON.stringify(state));
-fetch('episodes.json').then(r=>r.json()).then(e=>{E=e;
- [...new Set(e.map(x=>x.date.slice(0,4)))].forEach(y=>year.innerHTML+='<option>'+y+'</option>');
- openEp(state.last||1);draw()});
-function prog(){let n=Object.keys(state.read).length;bar.style.width=(n/E.length*100)+'%';prog.textContent=n+' / '+E.length+' 話 読了（'+Math.round(n/E.length*100)+'%）'}
-function openEp(num){let e=E.find(x=>x.number==num)||E[0];state.last=e.number;save();prog();
- reader.innerHTML='<div class="meta">第'+e.number+'話 ・ '+e.date+(e.arc?' ・ '+e.arc:'')+'</div><div class="title">'+e.title+'</div>'
- +'<div>'+(e.tags||[]).map(t=>'<span class="tag">'+t+'</span>').join('')+'</div>'
- +'<div class="row"><button id="prev">← 前の話</button><button class="primary" id="next">次の話 →</button>'
- +'<button id="mark">'+(state.read[e.number]?'既読を外す':'読んだことにする')+'</button>'
- +'<button id="favb">'+(state.fav[e.number]?'★ お気に入り済み':'☆ お気に入り')+'</button>'
- +'<button id="bulk">ここまで読んだことにする</button>'
- +'<a href="'+e.xUrl+'" target="_blank" rel="noopener">公式Xで開く</a></div>'
- +'<p class="meta">公式Xの埋め込みで読めます。表示されない場合は「公式Xで開く」からどうぞ。</p>'
- +'<iframe loading="lazy" src="https://platform.twitter.com/embed/Tweet.html?id='+e.tweetId+'"></iframe>';
- prev.onclick=()=>openEp(Math.max(1,e.number-1));
- next.onclick=()=>{state.read[e.number]=1;save();openEp(Math.min(E.length,e.number+1));draw()};
- mark.onclick=()=>{state.read[e.number]?delete state.read[e.number]:state.read[e.number]=1;save();openEp(e.number);draw()};
- favb.onclick=()=>{state.fav[e.number]?delete state.fav[e.number]:state.fav[e.number]=1;save();openEp(e.number);draw()};
- bulk.onclick=()=>{E.forEach(x=>{if(x.number<=e.number)state.read[x.number]=1});save();openEp(e.number);draw()};
- window.scrollTo({top:0,behavior:'smooth'})}
-function draw(){let s=q.value.trim(),f=filter.value,y=year.value;
- let rows=E.filter(e=>(!s||(e.title+(e.arc||'')+(e.tags||[]).join('')).includes(s))&&(!y||e.date.startsWith(y))&&(f=='all'||(f=='read'&&state.read[e.number])||(f=='unread'&&!state.read[e.number])||(f=='fav'&&state.fav[e.number])));
- list.innerHTML=rows.slice(0,300).map(e=>'<div class="ep '+(state.read[e.number]?'read':'')+'" onclick="openEp('+e.number+')"><span><b>'+e.number+'.</b> '+e.title+'<br><span class="meta">'+e.date+(e.arc?' ・ '+e.arc:'')+'</span></span><span class="badge">'+(state.fav[e.number]?'<span class=fav>★</span> ':'')+(state.read[e.number]?'既読':'未読')+'</span></div>').join('')
- +(rows.length>300?'<p class="meta">先頭300件を表示中（全'+rows.length+'件）。検索で絞ってね。</p>':'')}
-q.oninput=draw;filter.onchange=draw;year.onchange=draw;
-resume.onclick=()=>{let n=E.find(e=>!state.read[e.number]);openEp(n?n.number:state.last)};
+let E=[];
+const KEY='chiikawa-reader-v2';
+let state;
+try{state=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!state){state={read:{1251:1,1252:1,1253:1,1254:1,1255:1,1256:1,1257:1,1258:1,1259:1},fav:{},last:1259,sync:'2026/12/28'};save()}
+function save(){localStorage.setItem(KEY,JSON.stringify(state))}
+let filter='all',sortAsc=true,shown=60,current=null,resetArmed=false;
+const $=id=>document.getElementById(id);
+const fmt=d=>d.replaceAll('-','.');
+let toastTimer;
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
+async function load(bust){
+  const r=await fetch('episodes.json'+(bust?'?t='+Date.now():''),{cache:bust?'no-store':'default'});
+  const data=await r.json();const before=E.length;E=data;
+  if(bust){state.sync=new Date().toLocaleDateString('ja-JP',{year:'numeric',month:'2-digit',day:'2-digit'});save();
+    toast(E.length>before?('新しい話が'+(E.length-before)+'話増えたポポよ！'):'新しい話はまだなかったポポね')}
+  buildSelects();renderHome();
+}
+function buildSelects(){
+  const arcCounts={},yearCounts={};
+  E.forEach(e=>{const a=e.arc||'編なし';arcCounts[a]=(arcCounts[a]||0)+1;const y=e.date.slice(0,4);yearCounts[y]=(yearCounts[y]||0)+1});
+  const readIn=fn=>E.filter(e=>fn(e)&&state.read[e.number]).length;
+  const curA=$('arc').value,curY=$('year').value;
+  $('arc').innerHTML='<option value="">すべての編（'+Object.keys(state.read).length+'/'+E.length+'）</option>'+
+    Object.keys(arcCounts).sort((a,b)=>arcCounts[b]-arcCounts[a]).map(a=>'<option value="'+a+'">'+a+'（'+readIn(e=>(e.arc||'編なし')===a)+'/'+arcCounts[a]+'）</option>').join('');
+  $('year').innerHTML='<option value="">すべての年（'+Object.keys(state.read).length+'/'+E.length+'）</option>'+
+    Object.keys(yearCounts).sort().map(y=>'<option value="'+y+'">'+y+'年（'+readIn(e=>e.date.startsWith(y))+'/'+yearCounts[y]+'）</option>').join('');
+  $('arc').value=curA;$('year').value=curY;
+}
+function filtered(){
+  const s=$('q').value.trim(),a=$('arc').value,y=$('year').value;
+  let rows=E.filter(e=>(!s||(e.title+(e.arc||'')+(e.tags||[]).join(' ')).includes(s))
+    &&(!a||(e.arc||'編なし')===a)&&(!y||e.date.startsWith(y))
+    &&(filter==='all'||(filter==='read'&&state.read[e.number])||(filter==='unread'&&!state.read[e.number])||(filter==='fav'&&state.fav[e.number])));
+  if(!sortAsc)rows=[...rows].reverse();
+  return rows;
+}
+function renderHome(){
+  const readN=Object.keys(state.read).length,favN=Object.keys(state.fav).length;
+  const pct=E.length?Math.round(readN/E.length*100):0;
+  $('pct').textContent=pct+'%';
+  $('ringbar').style.strokeDashoffset=226.2*(1-(E.length?readN/E.length:0));
+  $('progtext').textContent=readN+' / '+E.length+'話 読んだポポ';
+  $('progsub').textContent='お気に入り '+favN+'話 ・ 一覧の更新 '+(state.sync||'2026/12/28');
+  const nxt=E.find(e=>!state.read[e.number]);
+  $('resume').innerHTML=nxt?('続きから読む #'+nxt.number+' '+nxt.title+'<small>'+fmt(nxt.date)+'</small>'):'全部読んだポポよ！すごいポポね';
+  $('resume').onclick=()=>{if(nxt)openEp(nxt.number)};
+  const last=E.find(e=>e.number===state.last);
+  $('lastbtn').style.display=last?'':'none';
+  if(last){$('lastbtn').textContent='前回開いた #'+last.number+'「'+last.title+'」に戻る';$('lastbtn').onclick=()=>openEp(last.number)}
+  const rows=filtered();
+  $('count').textContent=rows.length+'話あるポポよ';
+  $('list').innerHTML=rows.slice(0,shown).map(e=>
+    '<div class="ep'+(state.read[e.number]?' read':'')+'" data-n="'+e.number+'">'
+    +'<div class="num">#'+e.number+'</div><div class="body"><div class="ttl">'+e.title+'</div>'
+    +'<div class="meta">'+fmt(e.date)+(e.arc?' ・ '+e.arc:'')+((e.tags&&e.tags.length)?' ・ '+e.tags.join(' '):'')+'</div></div>'
+    +'<button class="iconbtn'+(state.fav[e.number]?' faved':'')+'" data-fav="'+e.number+'" aria-label="お気に入り">'+(state.fav[e.number]?'★':'☆')+'</button>'
+    +'<button class="iconbtn check'+(state.read[e.number]?' done':'')+'" data-check="'+e.number+'" aria-label="読んだ">✓</button></div>').join('');
+  const rest=rows.length-shown;
+  $('more').classList.toggle('hidden',rest<=0);
+  if(rest>0)$('more').textContent='もっと見る（あと'+rest+'話）';
+  document.querySelectorAll('.ep').forEach(el=>el.onclick=ev=>{
+    const fav=ev.target.closest('[data-fav]'),chk=ev.target.closest('[data-check]');
+    if(fav){const n=fav.dataset.fav;state.fav[n]?delete state.fav[n]:state.fav[n]=1;save();renderHome();return}
+    if(chk){const n=chk.dataset.check;state.read[n]?delete state.read[n]:state.read[n]=1;save();buildSelects();renderHome();return}
+    openEp(+el.dataset.n)});
+}
+function openEp(num){
+  const e=E.find(x=>x.number===num);if(!e)return;current=e;state.last=e.number;save();
+  $('home').classList.add('hidden');$('reader').classList.remove('hidden');$('bottomnav').classList.remove('hidden');
+  const dark=matchMedia('(prefers-color-scheme: dark)').matches;
+  $('reader').innerHTML=
+    '<div class="readerhead"><button class="pill outline" id="back">← 一覧へ</button>'
+    +'<span class="rmeta">#'+e.number+' ・ '+fmt(e.date)+'</span>'
+    +'<span class="badge'+(state.read[e.number]?'':' unread')+'">'+(state.read[e.number]?'読了':'未読')+'</span></div>'
+    +'<div class="rtitle">'+e.title+'</div>'
+    +'<div>'+(e.arc?'<button class="tagchip arc" id="arcchip">'+e.arc+'</button>':'')
+    +(e.tags||[]).map(t=>'<button class="tagchip" data-tag="'+t+'">'+t+'</button>').join('')+'</div>'
+    +'<iframe sandbox="allow-scripts allow-same-origin allow-popups" loading="lazy" src="https://platform.twitter.com/embed/Tweet.html?id='+e.tweetId+'&dnt=true&theme='+(dark?'dark':'light')+'"></iframe>'
+    +'<p class="note">公式Xの埋め込みで読めるポポよ。表示されないときは、下のボタンから公式Xで開いてポポね。</p>'
+    +'<div class="actions"><a class="pill sky" style="text-decoration:none" href="'+e.xUrl+'" target="_blank" rel="noopener">公式Xで開く</a>'
+    +'<button class="pill outline" id="rfav">'+(state.fav[e.number]?'★ お気に入り済み':'☆ お気に入り')+'</button>'
+    +'<button class="pill outline" id="bulk">ここまで読んだことにする</button>'
+    +(state.read[e.number]?'<button class="pill outline danger" id="unread">未読に戻す</button>':'')
+    +'</div>';
+  $('back').onclick=goHome;
+  const ac=$('arcchip');if(ac)ac.onclick=()=>{goHome();$('arc').value=e.arc;shown=60;renderHome()};
+  document.querySelectorAll('[data-tag]').forEach(b=>b.onclick=()=>{goHome();$('q').value=b.dataset.tag;shown=60;renderHome()});
+  $('rfav').onclick=()=>{state.fav[e.number]?delete state.fav[e.number]:state.fav[e.number]=1;save();openEp(e.number);toast(state.fav[e.number]?'お気に入りに入れたポポよ':'お気に入りから外したポポね')};
+  $('bulk').onclick=()=>{E.forEach(x=>{if(x.number<=e.number)state.read[x.number]=1});save();openEp(e.number);toast('ここまで読んだことにしたポポよ')};
+  const un=$('unread');if(un)un.onclick=()=>{delete state.read[e.number];save();openEp(e.number);toast('未読に戻したポポね')};
+  $('prev').disabled=e.number<=1;$('next').disabled=e.number>=E.length;
+  window.scrollTo({top:0});
+}
+function goHome(){current=null;$('reader').classList.add('hidden');$('bottomnav').classList.add('hidden');$('home').classList.remove('hidden');buildSelects();renderHome();window.scrollTo({top:0})}
+$('prev').onclick=()=>current&&openEp(current.number-1);
+$('next').onclick=()=>current&&openEp(current.number+1);
+$('nextread').onclick=()=>{if(!current)return;state.read[current.number]=1;save();
+  if(current.number>=E.length){toast('全部読んだポポよ！');goHome()}else openEp(current.number+1)};
+document.addEventListener('keydown',ev=>{if(!current)return;
+  if(ev.key==='ArrowLeft'&&current.number>1)openEp(current.number-1);
+  if(ev.key==='ArrowRight'&&current.number<E.length)openEp(current.number+1)});
+$('q').oninput=()=>{shown=60;renderHome()};
+$('arc').onchange=()=>{shown=60;renderHome()};
+$('year').onchange=()=>{shown=60;renderHome()};
+$('chips').addEventListener('click',ev=>{const b=ev.target.closest('[data-f]');if(!b)return;
+  filter=b.dataset.f;shown=60;document.querySelectorAll('#chips .chip').forEach(c=>c.classList.toggle('on',c===b));renderHome()});
+$('sort').onclick=()=>{sortAsc=!sortAsc;$('sort').textContent=(sortAsc?'連載順':'新しい順')+' ⇄';shown=60;renderHome()};
+$('more').onclick=()=>{shown+=60;renderHome()};
+$('sync').onclick=()=>load(true).catch(()=>toast('取り込めなかったポポね'));
+$('resync').onclick=()=>load(true).catch(()=>toast('取り直せなかったポポね'));
+$('reset').onclick=()=>{
+  if(!resetArmed){resetArmed=true;$('reset').textContent='ほんとにリセットするポポか？もう一度押してポポね';
+    setTimeout(()=>{resetArmed=false;$('reset').textContent='読んだ記録をリセット'},4000);return}
+  resetArmed=false;state={read:{},fav:{},last:null,sync:state.sync};save();
+  $('reset').textContent='読んだ記録をリセット';buildSelects();renderHome();toast('記録をリセットしたポポね')};
+load(false).catch(()=>toast('一覧を読み込めなかったポポね'));
 </script></body></html>
